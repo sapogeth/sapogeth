@@ -1,10 +1,5 @@
 # Stvor npm packages
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="../assets/npm-downloads-still.png">
-  <img alt="npm downloads by package group: 7,348 for messaging, 1,843 for payment tools, and 287 for agent commerce." src="../assets/npm-downloads.gif" width="1120">
-</picture>
-
 Published package versions and npm downloads checked on December 22, 2026. The download window is December 21, 2025 through December 20, 2026, inclusive. The npm API counts package downloads, including dependency installs and CI activity. The totals do not measure unique users or deployments.
 
 | Package | Purpose | Latest version | Downloads |
@@ -19,11 +14,6 @@ Published package versions and npm downloads checked on December 22, 2026. The d
 | **Total** | | | **9,478** |
 
 ## Package notes
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="../assets/package-checks-still.png">
-  <img alt="Verification highlights: core and client imports, offline receipt verification, and the merged elizaOS registry PR." src="../assets/package-checks.gif" width="1120">
-</picture>
 
 The earlier Stvor project includes an original TypeScript messaging protocol library with a handshake, ratchet, and browser and Node.js interfaces. It uses existing implementations of ML-KEM-768 and ML-DSA-65. [Protocol library source](https://github.com/sapogeth/stvor/tree/3a7bcc1cf0c30b4e9193d3df5fcbe047873fce12/packages/crypto) · [Research preprint](https://eprint.iacr.org/2025/1713)
 

@@ -1,56 +1,33 @@
-# Ilyas Zhaisenbaev
-
-**Backend engineering · Developer tools · Applied cryptography**
-
-I founded [Stvor](https://stvor.xyz) and helped build the backend of an [Astana Hub learning platform](https://edu.astanahub.com/) at BAITC. [Portfolio](https://ilyaszh.vercel.app/)
-
-## Stvor
-
-**7 published npm packages · 9,478 downloads** from Dec 21, 2025 to Dec 20, 2026. [Package breakdown and npm data](docs/stvor-packages.md)
-
-### Payment infrastructure
-
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/stvor-runner-still.png">
-  <img alt="A pixel-art robot crosses three payment verification stages: record intent, check the payload, and verify the receipt offline." src="assets/stvor-runner.gif" width="1120">
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="docs/visuals/hero-mobile.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/visuals/hero.png">
+  <source media="(max-width: 600px)" srcset="docs/visuals/hero-mobile.gif">
+  <img src="docs/visuals/hero.gif" alt="SAPOG Engineering Universe. Ilyas Zhaisenbaev, Software Engineer working on backend systems, AI infrastructure and applied cryptography. The SAPOG signal aperture connects intent, verification and receipt." width="1200">
 </picture>
 
-The Fastify and SQLite service checks a live payment request against its recorded intent and issues a signed receipt for offline verification. [Service](https://github.com/stvor-hq/core) · [TypeScript client](https://www.npmjs.com/package/@stvor/client) · [Receipt library](https://www.npmjs.com/package/@stvor/core) · [Verifier CLI](https://www.npmjs.com/package/@stvor/verify)
+I founded [Stvor](https://stvor.xyz) and helped build a [learning platform for Astana Hub](https://edu.astanahub.com/) at BAITC. I build backend systems, APIs and SDKs, and wrote Stvor’s [post-quantum messaging library](https://github.com/sapogeth/stvor/tree/3a7bcc1cf0c30b4e9193d3df5fcbe047873fce12/packages/crypto) using established ML-KEM and ML-DSA implementations. [Portfolio](https://ilyaszh.vercel.app/)
 
-### Post-quantum messaging
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/pqc-messaging-still.png">
-  <img alt="A robot carries a message past three stages: handshake, ratcheted session, and encrypted message." src="assets/pqc-messaging.gif" width="1120">
-</picture>
-
-I built the messaging protocol library from scratch, including its handshake, ratchet, and browser and Node.js interfaces. It uses existing implementations of ML-KEM-768 and ML-DSA-65. [TypeScript library](https://github.com/sapogeth/stvor/tree/3a7bcc1cf0c30b4e9193d3df5fcbe047873fce12/packages/crypto) · [E2EE SDK](https://www.npmjs.com/package/@stvor/sdk) · [Research preprint](https://eprint.iacr.org/2025/1713)
-
-### Agent commerce
+## Engineering record
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/agent-commerce-still.png">
-  <img alt="A robot carries a job record through creation, submission, and recording an outcome." src="assets/agent-commerce.gif" width="1120">
+  <source media="(max-width: 600px)" srcset="docs/visuals/evidence-mobile.png">
+  <img src="docs/visuals/evidence.png" alt="7 published npm packages, 9,478 npm downloads, and a 36 out of 36 public Halyk fixture score." width="1200">
 </picture>
 
-Stvor’s ERC-8183 plugin was accepted into the elizaOS registry. [Package](https://www.npmjs.com/package/@stvor/plugin-agent-commerce) · [Merged registry PR](https://github.com/elizaOS/eliza/pull/9297)
+[npm data through Dec 20, 2026](docs/stvor-packages.md) · [59 Stvor tests and 8 Go fixture tests](docs/engineering-evidence.md) · [Ilyazh-Web3E2E preprint](https://eprint.iacr.org/2025/1713) · [Merged elizaOS registry PR](https://github.com/elizaOS/eliza/pull/9297)
 
-## Selected engineering
+## Engineering ecosystem
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/engineering-route-still.png">
-  <img alt="A robot visits Zingo, Halyk, and Speko on three connected platforms." src="assets/engineering-route.gif" width="1120">
+  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="docs/visuals/ecosystem-mobile.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/visuals/ecosystem.png">
+  <source media="(max-width: 600px)" srcset="docs/visuals/ecosystem-mobile.gif">
+  <img src="docs/visuals/ecosystem.gif" alt="A signal passes across six portfolio nodes: Stvor Core, Zingo Private Contacts, TraceRoot, Halyk AI, Speko, and AgentBus Cockpit." width="1200">
 </picture>
 
-- **Zingo Private Contacts** adds recipient verification and a fresh payment review after address changes in the upstream Zingo PC wallet. [Source](https://github.com/sapogeth/zingo-private-contacts) · [Recorded Testnet payment](https://github.com/sapogeth/zingo-private-contacts/blob/main/docs/testnet-payment-evidence.md)
-- **Halyk covenant evaluator** turns loan documents and ledger entries into rule-based decisions. Its checked-in public fixture scores **36/36** with the local scorer. [Source and reproduction](https://github.com/sapogeth/halyk-ai)
-- **Speko API clients** include a streaming Go client and React hooks for voice sessions. [Source and tests](https://github.com/sapogeth/speko)
-
-## Upstream proposals
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/upstream-branches-still.png">
-  <img alt="Three branches route proposed contributions toward TraceRoot, Harbor, and AgentBus." src="assets/upstream-branches.gif" width="1120">
-</picture>
-
-[TraceRoot ingestion](https://github.com/traceroot-ai/traceroot/pull/3867) · [Harbor imports](https://github.com/traceroot-ai/traceroot-harbor/pull/23) · [AgentBus conversation history](https://github.com/StaysUp/agentbus-cockpit/pull/140)
+- **[Stvor Core](https://github.com/stvor-hq/core)** checks payment intent and verifies receipts offline. [Client, library and CLI](docs/stvor-packages.md)
+- **[Zingo Private Contacts](https://github.com/sapogeth/zingo-private-contacts)** adds recipient continuity and payment re-review to Zingo PC. [Recorded Testnet payment](https://github.com/sapogeth/zingo-private-contacts/blob/main/docs/testnet-payment-evidence.md)
+- **[TraceRoot Contributions](https://github.com/sapogeth/traceroot-contributions)** proposes upstream fixes for trace ingestion and evaluation imports. [OTLP PR](https://github.com/traceroot-ai/traceroot/pull/3867) · [Harbor PR](https://github.com/traceroot-ai/traceroot-harbor/pull/23)
+- **[Halyk AI](https://github.com/sapogeth/halyk-ai)** evaluates loan covenants from documents and ledger entries. [Public smoke fixture](https://github.com/sapogeth/halyk-ai/blob/main/scripts/smoke_qa.py)
+- **[Speko](https://github.com/sapogeth/speko)** pairs a streaming Go client with React voice-session hooks. [Go tests and examples](https://github.com/sapogeth/speko/tree/main/packages/go)
+- **[AgentBus Cockpit](https://github.com/StaysUp/agentbus-cockpit)** is upstream work on keeping new turns visible during pagination. [PR and attribution](https://github.com/StaysUp/agentbus-cockpit/pull/140)
