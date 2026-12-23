@@ -135,7 +135,19 @@ def arc(cx,cy,rx,ry,rotation,count=130):
              for t in [i*2*math.pi/count for i in range(count+1)]]
 
 
-def hero(t, variant="field"):
+def typed(draw, t, lines, color, cursor):
+    shown = int(min(1, max(0, t / .57)) * sum(len(item[2]) for item in lines))
+    for (x, y, label, size, face) in lines:
+        part = label[:shown]
+        text(draw, (x,y), part, color, size, face)
+        if shown < len(label):
+            offset = draw.textlength(part, font=font(size,face))
+            draw.rectangle((x+offset+4,y+size*.25,x+offset+7,y+size*.88),fill=cursor)
+            break
+        shown -= len(label)
+
+
+def hero(t, variant="field", typing=False):
     im,d,(bg,fg,muted,grid,signal,raised)=field(356,variant)
     if variant=="field":
         for r,h,angle in [(241,76,-.49),(197,63,.42),(171,125,-.12)]:
@@ -151,9 +163,8 @@ def hero(t, variant="field"):
         aperture(d,955,163,48,signal,bg,math.sin(t*2*math.pi)*.09)
         d.line((691,41,691,315),fill=grid)
         text(d,(57,39),"SAPOG  /  ENGINEERING UNIVERSE",signal,18,"mono")
-        text(d,(54,84),"Ilyas",fg,88,"bold")
-        text(d,(52,166),"Zhaisenbaev",fg,80,"bold")
-        text(d,(60,265),"Software Engineer",fg,29,"bold")
+        lines = [(54,84,"Ilyas",88,"bold"), (52,166,"Zhaisenbaev",80,"bold"), (60,265,"Software Engineer",29,"bold")]
+        typed(d, t if typing else 1, lines, fg, signal)
         text(d,(60,313),"Backend Systems · AI Infrastructure · Applied Cryptography",muted,18)
     elif variant=="paper":
         for i in range(7):
@@ -252,7 +263,7 @@ def workflow(t, spec):
     return im
 
 
-def small_scene(t, kind, spec=None):
+def small_scene(t, kind, spec=None, typing=False):
     bg,fg,muted,grid,signal,raised=PALETTES["field"]
     if kind=="hero":
         im=Image.new("RGB",(660,474),bg)
@@ -264,8 +275,8 @@ def small_scene(t, kind, spec=None):
             dot(d,x,y,5,signal)
         aperture(d,329,119,41,signal,bg,math.sin(t*2*math.pi)*.10)
         text(d,(40,28),"SAPOG / ENGINEERING UNIVERSE",signal,21,"mono")
-        text(d,(38,204),"Ilyas Zhaisenbaev",fg,57,"bold")
-        text(d,(40,281),"Software Engineer",fg,36,"bold")
+        lines = [(38,204,"Ilyas Zhaisenbaev",57,"bold"), (40,281,"Software Engineer",36,"bold")]
+        typed(d, t if typing else 1, lines, fg, signal)
         text(d,(40,344),"Backend Systems · AI Infrastructure",muted,27)
         text(d,(40,384),"Applied Cryptography",muted,27)
         rule(d,40,444,620,grid)
@@ -303,7 +314,7 @@ def small_scene(t, kind, spec=None):
 
 
 def ledger(mobile=False):
-    values=[("7","npm packages"),("9,478","npm downloads"),("36/36","Halyk public fixture")]
+    values=[("7","npm packages"),("9,498","npm downloads"),("36/36","Halyk public fixture")]
     if mobile:
         w,h=660,244
         im=Image.new("RGB",(w,h),PALETTES["field"][5])
@@ -323,14 +334,14 @@ def ledger(mobile=False):
     return im
 
 
-def animation(fn, dest, stem, frames=44):
+def animation(fn, dest, stem, frames=44, poster_time=None, frame_ms=90, hold_ms=1000):
     dest.mkdir(parents=True,exist_ok=True)
     source=[fn(i/frames) for i in range(frames)]
-    still=source[min(12,len(source)-1)]
+    still=source[min(12,len(source)-1)] if poster_time is None else fn(poster_time)
     still.save(dest/(stem+".png"),optimize=True)
     pal=still.quantize(colors=128)
     seq=[im.quantize(palette=pal,dither=Image.Dither.NONE) for im in source]
-    seq[0].save(dest/(stem+".gif"),save_all=True,append_images=seq[1:],duration=[90]*(frames-1)+[1000],loop=0,
+    seq[0].save(dest/(stem+".gif"),save_all=True,append_images=seq[1:],duration=[frame_ms]*(frames-1)+[hold_ms],loop=0,
                 optimize=True,disposal=1)
 
 
@@ -346,7 +357,7 @@ def concept(out,variant,title):
     d=ImageDraw.Draw(im)
     text(d,(34,330),"Stvor founder · Six engineering projects", "#1f3328",25,"bold")
     text(d,(34,371),"Backend systems, AI infrastructure, and applied cryptography.", "#425c4e",18)
-    for i,(v,l) in enumerate([("7","npm packages"),("9,478","npm downloads"),("36/36","Halyk public fixture")]):
+    for i,(v,l) in enumerate([("7","npm packages"),("9,498","npm downloads"),("36/36","Halyk public fixture")]):
         x=34+i*286
         rule(d,x,415,x+262,"#b8c6bd")
         text(d,(x,425),v,"#21392c",35,"bold")
@@ -369,8 +380,8 @@ def main():
         ledger().save(ns.out/"evidence.png",optimize=True)
         ledger(mobile=True).save(ns.out/"evidence-mobile.png",optimize=True)
     elif ns.scene=="hero":
-        animation(hero,ns.out,"hero")
-        animation(lambda t:small_scene(t,"hero"),ns.out,"hero-mobile",frames=32)
+        animation(lambda t: hero(t,typing=True),ns.out,"hero",frames=64,poster_time=.81,frame_ms=65,hold_ms=1900)
+        animation(lambda t: small_scene(t,"hero",typing=True),ns.out,"hero-mobile",frames=64,poster_time=.81,frame_ms=65,hold_ms=1900)
     elif ns.scene=="map":
         animation(signal_map,ns.out,"ecosystem")
         animation(lambda t:small_scene(t,"map"),ns.out,"ecosystem-mobile",frames=32)

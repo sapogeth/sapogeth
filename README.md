@@ -11,10 +11,10 @@ I founded [Stvor](https://stvor.xyz) and helped build a [learning platform for A
 
 <picture>
   <source media="(max-width: 600px)" srcset="docs/visuals/evidence-mobile.png">
-  <img src="docs/visuals/evidence.png" alt="7 published npm packages, 9,478 npm downloads, and a 36 out of 36 public Halyk fixture score." width="1200">
+  <img src="docs/visuals/evidence.png" alt="7 published npm packages, 9,498 npm downloads, and a 36 out of 36 public Halyk fixture score." width="1200">
 </picture>
 
-[npm data through Dec 20, 2026](docs/stvor-packages.md) · [59 Stvor tests and 8 Go fixture tests](docs/engineering-evidence.md) · [Ilyazh-Web3E2E preprint](https://eprint.iacr.org/2025/1713) · [Merged elizaOS registry PR](https://github.com/elizaOS/eliza/pull/9297)
+[npm data through Dec 22, 2026](docs/stvor-packages.md) · [59 Stvor tests and 8 Go fixture tests](docs/engineering-evidence.md) · [Ilyazh-Web3E2E preprint](https://eprint.iacr.org/2025/1713) · [Merged AgentBus PR](https://github.com/StaysUp/agentbus-cockpit/pull/140) · [Merged elizaOS registry PR](https://github.com/elizaOS/eliza/pull/9297)
 
 ## Engineering ecosystem
 
@@ -30,4 +30,4 @@ I founded [Stvor](https://stvor.xyz) and helped build a [learning platform for A
 - **[TraceRoot Contributions](https://github.com/sapogeth/traceroot-contributions)** proposes upstream fixes for trace ingestion and evaluation imports. [OTLP PR](https://github.com/traceroot-ai/traceroot/pull/3867) · [Harbor PR](https://github.com/traceroot-ai/traceroot-harbor/pull/23)
 - **[Halyk AI](https://github.com/sapogeth/halyk-ai)** evaluates loan covenants from documents and ledger entries. [Public smoke fixture](https://github.com/sapogeth/halyk-ai/blob/main/scripts/smoke_qa.py)
 - **[Speko](https://github.com/sapogeth/speko)** pairs a streaming Go client with React voice-session hooks. [Go tests and examples](https://github.com/sapogeth/speko/tree/main/packages/go)
-- **[AgentBus Cockpit](https://github.com/StaysUp/agentbus-cockpit)** is upstream work on keeping new turns visible during pagination. [PR and attribution](https://github.com/StaysUp/agentbus-cockpit/pull/140)
+- **[AgentBus Cockpit](https://github.com/StaysUp/agentbus-cockpit)** keeps the newest turn visible while loading older history. [Merged upstream PR](https://github.com/StaysUp/agentbus-cockpit/pull/140)
